@@ -18,7 +18,8 @@ const ConnectDB = async () =>{
         await mongoose.connect(process.env.MONGO_URI)
         console.log ("database connection established")
     } catch (error) {
-        console.log(error);
+        console.log(error.message);
+        process.exit(1);
     }
 }
 
@@ -30,3 +31,5 @@ app.listen(process.env.PORT,() =>{
     ConnectDB()
     console.log("app running on port"+ process.env.PORT)
 })
+
+module.exports = ConnectDB;
